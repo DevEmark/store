@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-MARK — Reference Platforms</title>
+<style>
+  :root{
+    --ground:#FAF8F3;--surface:#FFFFFF;--surface-2:#F3EEE5;
+    --ink:#1B1712;--ink-soft:#5C544A;--ink-faint:#938A7B;
+    --line:#E7DFD2;--copper:#A75F2C;--copper-ink:#8F4620;--copper-wash:#F7ECE3;
+    --green:#1E5A47;--green-wash:#E8F1EC;
+    --shadow:0 1px 2px rgba(27,23,18,.04),0 10px 28px -16px rgba(27,23,18,.22);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#100E0B;--surface:#1A1713;--surface-2:#221E18;
+      --ink:#F2ECE1;--ink-soft:#B6AC9B;--ink-faint:#7E7566;
+      --line:#2C2720;--copper:#D08C53;--copper-ink:#E0A574;--copper-wash:#2A1F14;
+      --green:#55C29E;--green-wash:#16281F;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.6);}
+  }
+  :root[data-theme="light"]{--ground:#FAF8F3;--surface:#FFFFFF;--surface-2:#F3EEE5;--ink:#1B1712;--ink-soft:#5C544A;--ink-faint:#938A7B;--line:#E7DFD2;--copper:#A75F2C;--copper-ink:#8F4620;--copper-wash:#F7ECE3;--green:#1E5A47;--green-wash:#E8F1EC;--shadow:0 1px 2px rgba(27,23,18,.04),0 10px 28px -16px rgba(27,23,18,.22);}
+  :root[data-theme="dark"]{--ground:#100E0B;--surface:#1A1713;--surface-2:#221E18;--ink:#F2ECE1;--ink-soft:#B6AC9B;--ink-faint:#7E7566;--line:#2C2720;--copper:#D08C53;--copper-ink:#E0A574;--copper-wash:#2A1F14;--green:#55C29E;--green-wash:#16281F;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.6);}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ground);color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;padding:clamp(20px,4vw,56px)}
+  .wrap{max-width:1080px;margin:0 auto}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:12px}
+  h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(28px,4.4vw,46px);letter-spacing:-.015em;line-height:1.03;margin-bottom:16px;text-wrap:balance}
+  .lede{color:var(--ink-soft);max-width:66ch;font-size:16px}
+  .lede b{color:var(--ink)}
+
+  h2{font-family:Georgia,serif;font-weight:600;font-size:23px;letter-spacing:-.01em;margin:0}
+  .sec{margin-top:46px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-num{font-size:13px;font-weight:700;color:var(--copper)}
+  .sec-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:18px;max-width:72ch}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 17px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card .nm{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .region{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);background:var(--surface-2);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .steal{font-size:13px;color:var(--ink-soft);line-height:1.45}
+  .steal b{color:var(--ink);font-weight:650}
+
+  /* north stars */
+  .stars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:26px}
+  .star{background:var(--surface);border:1.5px solid var(--copper);border-radius:16px;padding:18px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .star::before{content:"";position:absolute;inset:-30% -20% auto auto;width:120px;height:120px;background:radial-gradient(circle,var(--copper-wash),transparent 70%)}
+  .star .nm{font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;position:relative}
+  .star .nm svg{color:var(--copper)}
+  .star .steal{margin-top:6px;font-size:13.5px;position:relative}
+  .divider{height:1px;background:var(--line);margin:42px 0 0}
+
+  .callout{background:var(--green-wash);border:1px solid var(--green);border-radius:16px;padding:22px 24px;margin-top:46px}
+  .callout h3{font-family:Georgia,serif;font-size:19px;font-weight:600;margin-bottom:12px}
+  .callout ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .callout li{font-size:14.5px;color:var(--ink-soft);line-height:1.5;padding-left:20px;position:relative}
+  .callout li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .callout li b{color:var(--ink);font-weight:700}
+
+  .howto{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .howto .h{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+  .howto .h b{font-size:13px;display:block;margin-bottom:5px}
+  .howto .h span{font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+
+  .foot{margin-top:40px;font-size:12px;color:var(--ink-faint)}
+  a{color:var(--copper-ink);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-bottom-color:currentColor}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">E-MARK · Reference Platforms & Benchmarks</p>
+  <h1>Who's already solved what we're about to build.</h1>
+  <p class="lede">E-MARK is really <b>four products in one</b> — a premium device store, a B2B trade platform, a Square-style POS &amp; books, and an African fintech checkout. No single competitor is "the" reference, so we study the best in each layer and <b>steal patterns, not pixels</b>.</p>
+
+  <!-- NORTH STARS -->
+  <div class="sec">
+    <div class="sec-head"><h2>North stars</h2></div>
+    <div class="sec-sub">If the team only studies six products, these are the six.</div>
+    <div class="stars">
+      <div class="star"><div class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg>Apple Store</div><div class="steal">The gold standard for <b>premium device retail</b> — PDP, restraint, photography, calm.</div></div>
+      <div class="star"><div class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg>Square</div><div class="steal">The model for <b>Books</b>: POS + payments + inventory + store as one system for small business.</div></div>
+      <div class="star"><div class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg>Faire</div><div class="steal">Best-in-class <b>B2B</b> UX — trade accounts, net terms, reorder, wholesale done beautifully.</div></div>
+      <div class="star"><div class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg>Jumia</div><div class="steal">How ecommerce actually works in <b>Africa</b> — logistics, pay-on-delivery, low-bandwidth UX.</div></div>
+      <div class="star"><div class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg>Vercel Commerce</div><div class="steal">The <b>engineering</b> reference — a production Next.js storefront on our exact stack.</div></div>
+      <div class="star"><div class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg>Alibaba (RFQ)</div><div class="steal">How to productise <b>negotiation</b> — request-for-quote and "contact supplier" at scale.</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 1 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Premium device storefront</h2></div>
+    <div class="sec-sub">The look, the PDP, brand craft. Study how the best present one expensive device.</div>
+    <div class="grid">
+      <div class="card"><div class="top"><span class="nm">Apple</span><span class="region">Global</span></div><div class="steal">PDP layout, whitespace, one-thing-per-scroll, <b>photography discipline</b>, calm nav.</div></div>
+      <div class="card"><div class="top"><span class="nm">Samsung Shop</span><span class="region">Global</span></div><div class="steal">Variant/configurator pickers, trade-in prompts, financing framing.</div></div>
+      <div class="card"><div class="top"><span class="nm">Nothing</span><span class="region">Global</span></div><div class="steal">Bold minimal brand, product storytelling, motion used sparingly.</div></div>
+      <div class="card"><div class="top"><span class="nm">Back Market</span><span class="region">EU / US</span></div><div class="steal"><b>Trust cues for devices</b> — warranty, grading, guarantees front-and-centre.</div></div>
+      <div class="card"><div class="top"><span class="nm">Dyson</span><span class="region">Global</span></div><div class="steal">Turning spec sheets into desire; premium PDP for technical products.</div></div>
+      <div class="card"><div class="top"><span class="nm">Teenage Eng. · Aesop · SSENSE</span><span class="region">Global</span></div><div class="steal">Editorial restraint, typography, the "expensive" feel without clutter.</div></div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2>B2B / trade ecommerce</h2></div>
+    <div class="sec-sub">E-MARK's primary audience — and the least obvious part to get right. Accounts, trade pricing, quotes, bulk, terms.</div>
+    <div class="grid">
+      <div class="card"><div class="top"><span class="nm">Faire</span><span class="region">US / EU</span></div><div class="steal">The best B2B UX anywhere — trade sign-in, per-account pricing, <b>net terms</b>, reorder, minimums.</div></div>
+      <div class="card"><div class="top"><span class="nm">Amazon Business</span><span class="region">Global</span></div><div class="steal">Business accounts, multi-user, approval flows, quantity pricing, invoice/PO.</div></div>
+      <div class="card"><div class="top"><span class="nm">Alibaba</span><span class="region">Global</span></div><div class="steal"><b>RFQ + buyer↔supplier negotiation</b> as a core flow — directly relevant to E-MARK.</div></div>
+      <div class="card"><div class="top"><span class="nm">Ankorstore</span><span class="region">EU</span></div><div class="steal">Wholesale onboarding, curated catalog, payment terms for small retailers.</div></div>
+      <div class="card"><div class="top"><span class="nm">Grainger · RS · Rexel</span><span class="region">US / EU</span></div><div class="steal">Deep catalog, account pricing, reorder-by-SKU, procurement integrations.</div></div>
+      <div class="card"><div class="top"><span class="nm">Shopify B2B (Plus)</span><span class="region">Global</span></div><div class="steal">"Same store, different price per company" — a pattern worth studying even if we don't use Shopify.</div></div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2>POS + bookkeeping — the Square model</h2></div>
+    <div class="sec-sub">EMARK Books = Square-for-Zambia and the platform's backend. Study unified commerce + books.</div>
+    <div class="grid">
+      <div class="card"><div class="top"><span class="nm">Square</span><span class="region">Global</span></div><div class="steal">POS + payments + inventory + online store + books, one account. <b>The template.</b></div></div>
+      <div class="card"><div class="top"><span class="nm">Odoo</span><span class="region">Global</span></div><div class="steal">Inventory + POS + ecommerce + <b>accounting</b> in one data model — closest to "Books as core backend".</div></div>
+      <div class="card"><div class="top"><span class="nm">Loyverse</span><span class="region">Emerging</span></div><div class="steal">Free POS hugely popular with African shops — study why it wins on simplicity + offline.</div></div>
+      <div class="card"><div class="top"><span class="nm">Zettle (PayPal)</span><span class="region">EU / Emerging</span></div><div class="steal">Phone-as-till, low-cost hardware, small-merchant onboarding.</div></div>
+      <div class="card"><div class="top"><span class="nm">Shopify POS · Lightspeed</span><span class="region">Global</span></div><div class="steal">Bridging online + in-store: one stock, many channels.</div></div>
+      <div class="card"><div class="top"><span class="nm">Wave</span><span class="region">Global</span></div><div class="steal">Free bookkeeping — plain-language balance sheet &amp; tax framing.</div></div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2>African &amp; emerging-market commerce</h2></div>
+    <div class="sec-sub">The real operating context. Weight these heavily — they reflect Zambia more than Apple or Faire do.</div>
+    <div class="grid">
+      <div class="card"><div class="top"><span class="nm">Jumia</span><span class="region">Pan-African</span></div><div class="steal">Logistics, <b>pay-on-delivery</b>, JumiaPay, aggressive image optimization for slow networks.</div></div>
+      <div class="card"><div class="top"><span class="nm">Takealot</span><span class="region">South Africa</span></div><div class="steal">The most mature African storefront — search, delivery promise, marketplace ops.</div></div>
+      <div class="card"><div class="top"><span class="nm">Wasoko · TradeDepot · Copia · Twiga</span><span class="region">Africa · B2B</span></div><div class="steal"><b>B2B to informal retailers</b> — WhatsApp/app ordering, embedded credit, route logistics.</div></div>
+      <div class="card"><div class="top"><span class="nm">MaxAB</span><span class="region">Egypt / Morocco</span></div><div class="steal">B2B ordering + credit for small shops.</div></div>
+      <div class="card"><div class="top"><span class="nm">Mercado Libre</span><span class="region">LatAm</span></div><div class="steal">Online negotiation culture ("preguntas"), fintech + logistics flywheel.</div></div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Payments &amp; mobile money</h2></div>
+    <div class="sec-sub">Checkout lives or dies here. Evaluate aggregators; study the rails Zambians actually use.</div>
+    <div class="grid">
+      <div class="card"><div class="top"><span class="nm">Flutterwave · Paystack</span><span class="region">Pan-African</span></div><div class="steal">Aggregation across <b>mobile money + card + bank</b>; developer-first APIs.</div></div>
+      <div class="card"><div class="top"><span class="nm">M-Pesa (Daraja API)</span><span class="region">Africa</span></div><div class="steal">The reference mobile-money integration — STK push, callbacks.</div></div>
+      <div class="card"><div class="top"><span class="nm">MTN MoMo · Airtel Money</span><span class="region">Zambia</span></div><div class="steal">The two rails E-MARK's buyers use — direct or via aggregator.</div></div>
+      <div class="card"><div class="top"><span class="nm">Kazang · Broadpay · Lenco</span><span class="region">Zambia</span></div><div class="steal">Local aggregation, bill pay, business accounts (Kazang = the bill-pay partner too).</div></div>
+      <div class="card"><div class="top"><span class="nm">Chipper Cash</span><span class="region">Africa</span></div><div class="steal">Frictionless mobile-first money UX.</div></div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Conversational &amp; negotiation commerce</h2></div>
+    <div class="sec-sub">For when E-MARK productises negotiation (phase 4). Chat-to-buy and haggling flows — plus the human-handoff guardrail.</div>
+    <div class="grid">
+      <div class="card"><div class="top"><span class="nm">WhatsApp Business / Commerce</span><span class="region">Global · Africa</span></div><div class="steal">Catalog + cart + checkout inside WhatsApp — the channel buyers already use.</div></div>
+      <div class="card"><div class="top"><span class="nm">Alibaba RFQ</span><span class="region">Global</span></div><div class="steal">Structured negotiation: state need → supplier proposes → thread becomes order.</div></div>
+      <div class="card"><div class="top"><span class="nm">Wati · Interakt</span><span class="region">India · Africa</span></div><div class="steal">WhatsApp commerce tooling — automated + human-handoff patterns.</div></div>
+      <div class="card"><div class="top"><span class="nm">Carousell · OLX · FB Marketplace</span><span class="region">Global</span></div><div class="steal">"Make an offer" UX and haggling etiquette — what feels fair vs. pushy.</div></div>
+      <div class="card"><div class="top"><span class="nm">Intercom Fin AI</span><span class="region">Global</span></div><div class="steal"><b>AI agent + human handoff</b> done well — the guardrail model for a Claude deal agent.</div></div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Enterprise procurement</h2></div>
+    <div class="sec-sub">Where E-MARK's biggest deals live. Not v1, but shapes the account/quote model.</div>
+    <div class="grid">
+      <div class="card"><div class="top"><span class="nm">SAP Ariba · Coupa</span><span class="region">Global</span></div><div class="steal">Procurement workflows, approvals, POs, catalogs-per-customer.</div></div>
+      <div class="card"><div class="top"><span class="nm">Amazon Business</span><span class="region">Global</span></div><div class="steal">The accessible version of the above for mid-market.</div></div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Engineering / headless build references</h2></div>
+    <div class="sec-sub">Concrete codebases and patterns for the stack in the spec.</div>
+    <div class="grid">
+      <div class="card"><div class="top"><span class="nm">Vercel Commerce</span><span class="region">Next.js</span></div><div class="steal">Production-grade Next.js storefront starter — architecture, cart, PDP, SEO. <b>Start here.</b></div></div>
+      <div class="card"><div class="top"><span class="nm">Shopify Hydrogen</span><span class="region">Headless</span></div><div class="steal">Reference for a fast headless storefront (patterns, even if not Shopify).</div></div>
+      <div class="card"><div class="top"><span class="nm">Medusa.js</span><span class="region">Node / TS</span></div><div class="steal">Open-source commerce backend — closest match to "build our own core".</div></div>
+      <div class="card"><div class="top"><span class="nm">Saleor</span><span class="region">GraphQL</span></div><div class="steal">GraphQL-first commerce core, if we prefer GraphQL.</div></div>
+      <div class="card"><div class="top"><span class="nm">commercetools · Vendure</span><span class="region">Enterprise</span></div><div class="steal">Patterns for pricing, multi-channel, multi-currency at scale.</div></div>
+      <div class="card"><div class="top"><span class="nm">Supabase · Neon</span><span class="region">Postgres</span></div><div class="steal">Managed Postgres for the commerce core — auth, storage, realtime.</div></div>
+    </div>
+  </div>
+
+  <!-- SO WHAT -->
+  <div class="callout">
+    <h3>So what — my read</h3>
+    <ul>
+      <li>The closest single analog to E-MARK's ambition is <b>Square + Odoo</b> (unified commerce &amp; books), <b>wrapped in an Apple-grade storefront</b>, and <b>paid for like Jumia</b> (mobile money / terms). No one has done exactly that in Zambia — that's the opening.</li>
+      <li><b>Faire and Alibaba RFQ are the most under-appreciated references</b> for E-MARK, because the B2B / quote / negotiate motion is where the real money and the differentiation are.</li>
+      <li><b>Vercel Commerce + Medusa</b> are the fastest credible engineering starting points for the stack in the spec.</li>
+    </ul>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="sec">
+    <div class="sec-head"><h2>How to use this list</h2></div>
+    <div class="howto">
+      <div class="h"><b>Assign each layer an owner</b><span>Storefront, B2B, Books/POS, payments, negotiation — each does a 1-page teardown of their 2–3 most relevant references.</span></div>
+      <div class="h"><b>Steal patterns, not pixels</b><span>E-MARK's brand is its own — premium, monochrome, kwacha. Borrow flows and mechanics; keep the identity.</span></div>
+      <div class="h"><b>Weight Africa heavily</b><span>Jumia, Wasoko, Flutterwave, Loyverse reflect the real operating context more than Apple or Faire.</span></div>
+    </div>
+  </div>
+
+  <p class="foot">Companion to <b>EMARK-Platform-Spec.md</b> — research map, not part of the spec.</p>
+</div>
+</body>
+</html>

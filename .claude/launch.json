@@ -1,0 +1,43 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "storefront",
+      "runtimeExecutable": "/Users/alinjavwa/.local/node/bin/npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000,
+      "autoPort": true,
+      "cwd": "/Users/alinjavwa/emark/storefront",
+      "env": { "PATH": "/Users/alinjavwa/.local/node/bin:/usr/local/bin:/usr/bin:/bin" }
+    },
+    {
+      "name": "storefront-attach",
+      "url": "http://localhost:3000"
+    },
+    {
+      "name": "storefront-prod",
+      "runtimeExecutable": "/Users/alinjavwa/.local/node/bin/npm",
+      "runtimeArgs": ["run", "start", "--", "--port", "3001"],
+      "port": 3001,
+      "cwd": "/Users/alinjavwa/emark/storefront",
+      "env": { "PATH": "/Users/alinjavwa/.local/node/bin:/usr/local/bin:/usr/bin:/bin" }
+    },
+    {
+      "name": "epay-alt",
+      "runtimeExecutable": "/Users/alinjavwa/.local/node/bin/npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3008,
+      "autoPort": true,
+      "cwd": "/Users/alinjavwa/emark/pay",
+      "env": { "PATH": "/Users/alinjavwa/.local/node/bin:/usr/local/bin:/usr/bin:/bin" }
+    },
+    {
+      "name": "epay",
+      "runtimeExecutable": "/Users/alinjavwa/.local/node/bin/npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "3007"],
+      "port": 3007,
+      "cwd": "/Users/alinjavwa/emark/pay",
+      "env": { "PATH": "/Users/alinjavwa/.local/node/bin:/usr/local/bin:/usr/bin:/bin" }
+    }
+  ]
+}

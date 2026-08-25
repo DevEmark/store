@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-MARK Platform — Diagrams</title>
+<style>
+  :root{
+    --ground:#FAF8F3;--ink:#1B1712;--ink-soft:#5C544A;--ink-faint:#938A7B;
+    --line:#E5DDD0;--copper:#A75F2C;--green:#1E5A47;--card:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ground:#100E0B;--ink:#F2ECE1;--ink-soft:#B6AC9B;--ink-faint:#7E7566;
+      --line:#2C2720;--copper:#D08C53;--green:#55C29E;--card:#FBFAF7;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ground);color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;padding:clamp(20px,4vw,52px)}
+  .wrap{max-width:1000px;margin:0 auto}
+  .eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:10px}
+  h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(26px,4vw,40px);letter-spacing:-.01em;margin-bottom:12px}
+  .lede{color:var(--ink-soft);max-width:64ch;font-size:15px}
+  h2{font-family:Georgia,serif;font-weight:600;font-size:21px;margin:44px 0 4px}
+  .num{color:var(--copper);font-weight:700}
+  .cap{color:var(--ink-soft);font-size:13.5px;margin:4px 0 16px;max-width:70ch}
+  .diagram{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 18px;overflow-x:auto;box-shadow:0 8px 24px -14px rgba(0,0,0,.25)}
+  .mermaid{display:flex;justify-content:center;min-width:520px}
+  .foot{margin-top:36px;font-size:12px;color:var(--ink-faint)}
+  hr{border:0;border-top:1px solid var(--line);margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">E-MARK Platform · Visual companion to the spec</p>
+  <h1>How the platform fits together</h1>
+  <p class="lede">Six diagrams: the shopping journey (what a buyer does), the system, how a price is chosen, the data behind it, how a deal gets negotiated, and the build order.</p>
+
+  <!-- 1 SHOPPING JOURNEY -->
+  <h2><span class="num">1 ·</span> The shopping journey</h2>
+  <p class="cap">The heart of the product. A buyer browses, opens a product, adds to cart, and checks out — paying now, or requesting a quote/terms. Everything else serves this line.</p>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  H["Home"] --> PLP["Category<br/>browse + filter"]
+  H --> SR["Search"]
+  PLP --> PDP["Product page<br/>specs · price · stock"]
+  SR --> PDP
+  PDP --> CART["Cart"]
+  CART --> CO{"Checkout"}
+  CO -- "pay now" --> PAY["Mobile money · bank"]
+  CO -- "business terms" --> Q["Request quote / best price"]
+  PAY --> ORD["Order confirmed<br/>receipt kept"]
+  Q --> ORD
+  classDef key fill:#1E5A47,stroke:#0f3a2c,color:#fff,font-weight:600;
+  class PDP,ORD key;
+</pre>
+  </div>
+
+  <!-- 2 SYSTEM -->
+  <h2><span class="num">2 ·</span> The whole system</h2>
+  <p class="cap">Every surface — storefront, in-store POS, ops — goes through one API to the <b>Books core</b>, the only place stock, prices and money live. The core talks out to payments, messaging, search and (later) the negotiation agent. QuickBooks is exported once, then retired.</p>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart TB
+  A["Storefront<br/>web + mobile"] --> API
+  B["Books POS<br/>in-store till"] --> API
+  C["Ops console<br/>catalog · pricing · orders"] --> API
+  API["Commerce API — one door"]
+  API --> CORE["EMARK BOOKS CORE<br/>inventory · pricing · orders · quotes · ledger · tax"]
+  CORE --> PAY["Payments<br/>MTN / Airtel / card / bank"]
+  CORE --> NOTE["WhatsApp + email<br/>quotes · receipts"]
+  CORE --> SRCH["Search"]
+  CORE --> NEG["Negotiation agent<br/>Claude · later"]
+  QB["QuickBooks<br/>retiring"] -. one-time export .-> CORE
+  classDef core fill:#1E5A47,stroke:#0f3a2c,color:#fff,font-weight:600;
+  classDef retire fill:#F6ECD6,stroke:#9A6510,color:#5b3d08,stroke-dasharray:4 3;
+  classDef later fill:#ffffff,stroke:#A75F2C,color:#7a3f1c,stroke-dasharray:5 4;
+  class CORE core; class QB retire; class NEG later;
+</pre>
+  </div>
+
+  <!-- 3 PRICING -->
+  <h2><span class="num">3 ·</span> How a price is chosen</h2>
+  <p class="cap">The same product shows a different price depending on who's looking. The system checks for a negotiated price first, then the account's trade/enterprise list, then falls back to retail.</p>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart TB
+  START["Buyer views a product"] --> Q1{"Negotiated price<br/>for this account?"}
+  Q1 -- yes --> USE1["Show negotiated price"]
+  Q1 -- no --> Q2{"Account on a<br/>trade / enterprise list?"}
+  Q2 -- yes --> USE2["Show trade price"]
+  Q2 -- no --> USE3["Show retail price"]
+  classDef good fill:#1E5A47,stroke:#0f3a2c,color:#fff,font-weight:600;
+  class USE1,USE2 good;
+</pre>
+  </div>
+
+  <!-- 4 DATA MODEL -->
+  <h2><span class="num">4 ·</span> The data behind it</h2>
+  <p class="cap">The core entities and how they relate. A product has variants (storage/colour); variants carry stock and prices; accounts place orders and request quotes; pricing comes from lists plus per-account overrides.</p>
+  <div class="diagram">
+<pre class="mermaid">
+erDiagram
+  BRAND ||--o{ PRODUCT : makes
+  CATEGORY ||--o{ PRODUCT : groups
+  PRODUCT ||--o{ VARIANT : "has"
+  VARIANT ||--o{ INVENTORY : "stocked at"
+  LOCATION ||--o{ INVENTORY : holds
+  PRICE_LIST ||--o{ PRICE_LIST_ITEM : contains
+  VARIANT ||--o{ PRICE_LIST_ITEM : "priced in"
+  ACCOUNT }o--|| PRICE_LIST : "priced by"
+  ACCOUNT ||--o{ CUSTOMER_PRICE : negotiates
+  ACCOUNT ||--o{ ORDER : places
+  ORDER ||--o{ ORDER_ITEM : contains
+  VARIANT ||--o{ ORDER_ITEM : "sold as"
+  ORDER ||--|| PAYMENT : "paid by"
+  ACCOUNT ||--o{ QUOTE : requests
+  QUOTE ||--o{ QUOTE_ITEM : contains
+</pre>
+  </div>
+
+  <!-- 5 NEGOTIATE -->
+  <h2><span class="num">5 ·</span> How a deal gets negotiated <span style="font-size:13px;color:var(--ink-faint)">(checkout assist — later phase)</span></h2>
+  <p class="cap">Negotiation is a step at the deal stage, never a blocker. From the cart, a buyer can request their best price. Day one this pings a human; later a Claude agent handles the first pass using E-MARK's rules, with a human always one tap away.</p>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  CART["Cart"] --> RB["Request best price"]
+  RB --> V1["v1 · goes to<br/>trade desk (human)"]
+  RB --> V4["phase 4 · Claude agent<br/>applies deal rules"]
+  V4 --> FLOOR{"Within<br/>price floor?"}
+  FLOOR -- yes --> PROP["Proposes terms → quote"]
+  FLOOR -- no --> HUMAN["Hand off to human"]
+  V1 --> QUOTE["Quote sent · receipt kept"]
+  PROP --> QUOTE
+  HUMAN --> QUOTE
+  QUOTE --> ORD["Becomes an order"]
+  classDef good fill:#1E5A47,stroke:#0f3a2c,color:#fff,font-weight:600;
+  class ORD good;
+</pre>
+  </div>
+
+  <!-- 6 ROADMAP -->
+  <h2><span class="num">6 ·</span> The build order</h2>
+  <p class="cap">Ship the store first, then deepen the backend into Books, then add payments depth, negotiation, and extra channels. Each phase stands on the last.</p>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  P1["Phase 1<br/>Storefront MVP<br/>business-only"] --> P2["Phase 2<br/>Books backend<br/>retire QuickBooks"]
+  P2 --> P3["Phase 3<br/>Retail + payments<br/>depth"]
+  P3 --> P4["Phase 4<br/>Negotiate at checkout<br/>Claude"]
+  P4 --> P5["Phase 5<br/>Bill pay · voice ·<br/>trade-in · Ubuntu"]
+  classDef now fill:#1E5A47,stroke:#0f3a2c,color:#fff,font-weight:600;
+  class P1 now;
+</pre>
+  </div>
+
+  <hr>
+  <p class="foot">Visual companion to <b>EMARK-Platform-Spec.md</b>. Arrows show flow/relationships, not network wiring.</p>
+</div>
+</body>
+</html>

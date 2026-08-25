@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ---- E-MARK design tokens ------------------------------------------------
+   Sampled from the live emarkzm.com brand and kept identical to the
+   storefront's, on purpose: Pay is E-MARK, not a spin-out with its own
+   palette. White ground, the E-MARK oval blue, ink for type. ---------------- */
+@theme {
+  /* signature blue — the E-MARK oval */
+  --color-brand: #0032be;
+  --color-brand-dark: #002694;
+  --color-brand-light: #3d6ee0;
+  --color-brand-wash: #eef2fd;
+
+  /* neutrals */
+  --color-ink: #1f1f1f;
+  --color-ink-2: #3d3d3d;
+  --color-ink-3: #696c70;
+  --color-ink-4: #a0a0a0;
+  --color-paper: #ffffff;
+  --color-paper-2: #f7f7f7;
+  --color-paper-3: #efefef;
+  --color-line: #e5e5e5;
+
+  --color-good: #1e7a4d;
+  --color-good-wash: #e8f5ee;
+  --color-sale: #d02020;
+  --color-sale-wash: #fdecec;
+
+  /* tender accents — one hue per way of paying, text-safe on white */
+  --color-mango: #b45309;
+  --color-coral: #c9321f;
+  --color-teal: #0f766e;
+  --color-cyan: #0369a1;
+  --color-lime: #4d7c0f;
+  --color-grape: #6d28d9;
+
+  --font-sans: "Helvetica Neue", Helvetica, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --ease-emark: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --shadow-card: 0 1px 2px rgba(31, 31, 31, 0.05), 0 4px 14px -8px rgba(31, 31, 31, 0.18);
+  --shadow-pop: 0 20px 60px -24px rgba(31, 31, 31, 0.32);
+  --shadow-brand: 0 14px 40px -16px rgba(0, 50, 190, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* uppercase micro-label */
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* blurred colour blob for decorative corners */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  pointer-events: none;
+}
+
+/* pill buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 13px 24px;
+  border-radius: 999px;
+  transition:
+    transform 0.18s var(--ease-emark),
+    box-shadow 0.25s,
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+/* primary = E-MARK blue */
+.btn-brand {
+  background: var(--color-brand);
+  color: #fff;
+}
+.btn-brand:hover:not(:disabled) {
+  background: var(--color-brand-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-brand);
+}
+.btn-ghost {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+}
+.btn-outline-brand {
+  background: transparent;
+  border: 1.5px solid var(--color-brand);
+  color: var(--color-brand);
+}
+.btn-outline-brand:hover:not(:disabled) {
+  background: var(--color-brand);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* form fields */
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--color-ink);
+  background: #fff;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.field::placeholder {
+  color: var(--color-ink-4);
+}
+.field:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-wash);
+}
+
+/* a tile that can be tapped — product buttons, tender buttons */
+.tile {
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.25s,
+    transform 0.18s var(--ease-emark);
+}
+.tile:hover:not(:disabled) {
+  border-color: var(--color-brand);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+.tile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

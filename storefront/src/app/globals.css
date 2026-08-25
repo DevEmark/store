@@ -1,0 +1,810 @@
+@import "tailwindcss";
+
+/* ---- E-MARK design tokens — sampled from the live emarkzm.com brand ---- */
+@theme {
+  /* signature blue — the E-MARK oval */
+  --color-brand: #0032be;
+  --color-brand-dark: #002694;
+  --color-brand-light: #3d6ee0;
+  --color-brand-wash: #eef2fd;
+
+  /* neutrals, sampled from emarkzm.com */
+  --color-ink: #1f1f1f;
+  --color-ink-2: #3d3d3d;
+  --color-ink-3: #696c70;
+  --color-ink-4: #a0a0a0;
+  --color-paper: #ffffff;
+  --color-paper-2: #f7f7f7;
+  --color-paper-3: #efefef;
+  --color-line: #e5e5e5;
+
+  /* The blue-grey plate the landing page's cards sit on, sampled from the
+     approved design (E-MARK Landing Page, 2026-08-13). It is the one ground on
+     that page that is neither white, brand blue nor a photograph: product
+     cards, the trade-in/finance pair, and the screen those two sit on. A
+     neutral grey read as a disabled state next to the brand; this reads as
+     the same blue, quieted. */
+  --color-paper-blue: #ebeef7;
+
+  --color-good: #1e7a4d;
+  --color-sale: #d02020;
+
+  /* ---- consumer accents ----
+     The blue above is the brand and stays the brand. These are the retail
+     layer: a hue per category and per merchandising row, so a shopper can tell
+     phones from audio from a deal at a glance. Each accent has three stops —
+     the plain value is text-safe on white and on its own wash (≥4.5:1), the
+     `-bright` is a fill that carries white text, the `-wash` is a tint.
+
+     Rebuilt 2026-08-03 to the CEO's rule from Notes on Current Web: no green,
+     red or purple anywhere in the decorative palette. What is left — blue,
+     azure, cyan, sky, teal, amber, gold and graphite — is a narrower and, as it
+     turns out, more premium range than the rainbow it replaces.
+
+     The names are deliberately unchanged. They are referenced by class in a
+     hundred places (acc-grape, bg-lime-bright, from-pink-wash …) and renaming
+     them would have been a find-and-replace with nothing to show for it; read
+     them now as slots, not as fruit. What each slot actually renders:
+
+       grape  → azure      (was purple)
+       coral  → graphite   (was red)
+       pink   → gold       (was crimson)
+       lime   → sky        (was green)
+       teal   → teal, pulled bluer so it reads as sea rather than moss
+       mango, cyan → unchanged; amber and blue were always allowed
+
+     --color-good and --color-sale below are NOT part of this rule. They are
+     semantic — a green in-stock tick and a red was-price — and a shopper reads
+     those as status, not as decoration. */
+  --color-grape: #1d4ed8;
+  --color-grape-bright: #4f83f7;
+  --color-grape-wash: #edf3ff;
+  --color-coral: #334155;
+  --color-coral-bright: #64748b;
+  --color-coral-wash: #f1f5f9;
+  --color-mango: #b45309;
+  --color-mango-bright: #f59e0b;
+  --color-mango-wash: #fff4e2;
+  --color-teal: #0e6f75;
+  --color-teal-bright: #12aebb;
+  --color-teal-wash: #e6f6f8;
+  --color-pink: #a16207;
+  --color-pink-bright: #eab308;
+  --color-pink-wash: #fdf6e0;
+  --color-cyan: #0369a1;
+  --color-cyan-bright: #06b6d4;
+  --color-cyan-wash: #e6f6fd;
+  --color-lime: #0284c7;
+  --color-lime-bright: #38bdf8;
+  --color-lime-wash: #e9f5fe;
+
+  /* ---- the dark ground ----
+     The home page is one continuous dark field from the hero to the footer.
+     Three steps, close together on purpose: the point is that adjacent screens
+     do not read as separate boxes, so they differ by a few percent of lightness
+     rather than by a hard edge. Anything more contrasty than this and the seams
+     are back.
+
+       ink-deep   the default ground for a screen
+       ink-panel  a half-step up, for a screen that needs to separate from its
+                  neighbour without a border
+       ink-line   hairlines and dividers on the dark ground
+
+     Brand blue and the photographic screens are the only places the page is
+     allowed to change value sharply — those are the accents, and they work
+     because everything around them doesn't. */
+  --color-ink-deep: #08090d;
+  --color-ink-panel: #0e1016;
+  --color-ink-line: rgba(255, 255, 255, 0.12);
+
+  --font-sans: "Helvetica Neue", Helvetica, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --ease-emark: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* ---- corner radius ----
+     One scale, applied everywhere, in the Wise register: soft enough that no
+     corner on the page reads as a hard 90°, tight enough that a product card
+     doesn't turn into a lozenge. Before this there were a dozen ad-hoc values
+     (rounded-2xl here, rounded-[20px] there, 12px on a field) and the page had
+     no single radius a reader could learn.
+
+       xs  chips, badges, small controls
+       sm  form fields, inline tiles
+       md  product cards, panels
+       lg  editorial tiles, the big section blocks
+       xl  the landing page's big feature blocks -- the only tier that
+           carries a Wise-sized corner, because they are the only elements
+           wide enough to hold one without looking like a lozenge
+
+     Buttons stay pill (999px) — that is the brand's, not a step on this scale. */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 40px;
+
+  /* Tailwind ships 2xl/3xl/4xl on top of the five above. Left in place they
+     quietly break the scale: this file overrides xs-xl but not those, so
+     `rounded-2xl` kept Tailwind's 16px while `rounded-xl` became 34px, and a
+     class whose name promises a bigger corner rendered a smaller one. Dropping
+     them means the scale is the whole vocabulary -- there is no off-scale step
+     left to reach for by accident. */
+  --radius-2xl: initial;
+  --radius-3xl: initial;
+  --radius-4xl: initial;
+
+  --shadow-card: 0 1px 2px rgba(31, 31, 31, 0.05), 0 4px 14px -8px rgba(31, 31, 31, 0.18);
+  --shadow-pop: 0 20px 60px -24px rgba(31, 31, 31, 0.32);
+  --shadow-brand: 0 14px 40px -16px rgba(0, 50, 190, 0.45);
+}
+
+:root {
+  /* ---- the promo strip's height ----
+     The strip above the header is the one thing on the site that sits in the
+     normal flow *above* a full-screen section, so it is the one thing that can
+     push the first screen past the fold. The hero subtracts this exactly
+     (`calc(100dvh - var(--strip-h))`) instead of guessing, and the strip is
+     given the same value as a hard height so the two can never disagree.
+
+     That is also why the strip's second link hides on a narrow screen: at three
+     wrapped lines it was 90px tall, and no fixed value could describe it. */
+  --strip-h: 40px;
+
+  /* ---- how tall one landing screen is, 2026-08-17 ----
+     Deliberately short of a viewport, so the top edge of the next section is
+     always in frame: the cue that the page continues. See <Screen>.
+
+     A phone gets the smaller share of the two. There the sections that are
+     genuinely taller than this (two rows of cards, the two stacked pay-less
+     cards) already scroll past it, and on a 667px iPhone SE every percent of
+     height the section is not using is a percent of the next one showing. */
+  --screen-h: 88svh;
+}
+
+@media (min-width: 861px) {
+  :root {
+    --screen-h: 92svh;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* the sticky header is 52px; keep a snapped or anchored section clear of it */
+  scroll-padding-top: 52px;
+}
+
+/* ---- one screen at a time ----
+   The home page is a stack of <Screen> sections, each one viewport tall, and
+   the scroll snaps between them: one idea in front of the reader at a time.
+
+   Two conditions on it, both learned the hard way and both explained at the
+   rules below: `proximity` rather than `mandatory`, because the approved design
+   has sections taller than a viewport on purpose and mandatory snapping over
+   one of those leaves its bottom unreachable; and `pointer: fine` only, because
+   on a touch screen snapping fights the flick rather than helping it.
+
+   Scoped to [data-snap] — set by the home page on <html> — because this must
+   not apply to the shop, a product page or checkout, where the content is a
+   genuine document and snapping it would be hostile.
+
+   Reduced motion turns it off entirely: snapping is involuntary movement, and
+   it is precisely what someone setting that preference is asking not to have. */
+/* ---- and only where there is a pointer to snap ----
+   `pointer: fine` means a mouse or a trackpad. Snapping is off on a phone, and
+   that is the fix for the second half of what Njavwa hit on Android on
+   2026-08-13.
+
+   A wheel notch or a trackpad flick is a discrete, bounded gesture, and
+   snapping it feels like the page helping. A thumb flick is not: it is a long,
+   ballistic scroll that crosses several sections, and snapping catches it part
+   way down and drags it back to the nearest edge. Four of this page's sections
+   are taller than a phone viewport, so their snap edges are hundreds of pixels
+   apart and the tug is large.
+
+   The effect this preserves — one idea filling the screen at a time — comes
+   from the sections being `100svh` tall, not from the snapping. A phone gets
+   the composition without the fight. */
+@media (pointer: fine) {
+  html[data-snap] {
+    scroll-snap-type: y proximity;
+    /* Snapping does its own animated settle, so the site-wide `scroll-behavior:
+       smooth` is redundant here — two animations targeting the same scroll can
+       retarget each other mid-flight, and letting snap own it costs nothing
+       visually. Verified: a programmatic 800px scroll from the hero lands
+       exactly on the next screen's snap position. */
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- why there is no `mandatory` rule here any more, 2026-08-13 ----
+
+   There used to be one at `min-width: 861px`. It went when the landing page was
+   built to the approved design, and the reason is structural rather than a
+   change of mind: several of that design's frames are taller than a viewport by
+   construction — two rows of product cards on Discover, a full-width feature
+   card above a row of two on Just launched, the child-and-wifi artwork under
+   the copy on Digital inclusion — and no amount of tightening makes them fit
+   without redrawing the design.
+
+   Mandatory snapping plus a section taller than the screen is the one case that
+   traps a reader: the browser keeps pulling the scroll back to the section's
+   start, and the bottom of it cannot be reached. `proximity` gives the same
+   settle-onto-the-next-screen feel wherever a section does fit, and simply
+   stands aside where one doesn't. Do not put `mandatory` back without first
+   checking every section against `innerHeight`. */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-snap] {
+    scroll-snap-type: none;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* ---- accent mechanism ----
+   One class sets three custom properties; everything below paints from them.
+   The accent for a category is chosen at runtime (see src/lib/accents.ts), and
+   a runtime-built `text-${hue}` would never survive Tailwind's scan — these
+   hand-written classes are safe to compose dynamically. */
+.acc-brand {
+  --acc: var(--color-brand);
+  --acc-bright: var(--color-brand-light);
+  --acc-wash: var(--color-brand-wash);
+}
+.acc-grape {
+  --acc: var(--color-grape);
+  --acc-bright: var(--color-grape-bright);
+  --acc-wash: var(--color-grape-wash);
+}
+.acc-coral {
+  --acc: var(--color-coral);
+  --acc-bright: var(--color-coral-bright);
+  --acc-wash: var(--color-coral-wash);
+}
+.acc-mango {
+  --acc: var(--color-mango);
+  --acc-bright: var(--color-mango-bright);
+  --acc-wash: var(--color-mango-wash);
+}
+.acc-teal {
+  --acc: var(--color-teal);
+  --acc-bright: var(--color-teal-bright);
+  --acc-wash: var(--color-teal-wash);
+}
+.acc-pink {
+  --acc: var(--color-pink);
+  --acc-bright: var(--color-pink-bright);
+  --acc-wash: var(--color-pink-wash);
+}
+.acc-cyan {
+  --acc: var(--color-cyan);
+  --acc-bright: var(--color-cyan-bright);
+  --acc-wash: var(--color-cyan-wash);
+}
+.acc-lime {
+  --acc: var(--color-lime);
+  --acc-bright: var(--color-lime-bright);
+  --acc-wash: var(--color-lime-wash);
+}
+
+.acc-text {
+  color: var(--acc, var(--color-ink));
+}
+.acc-bg {
+  background: var(--acc, var(--color-ink));
+}
+.acc-wash-bg {
+  background: var(--acc-wash, var(--color-paper-2));
+}
+.acc-border {
+  border-color: var(--acc, var(--color-line));
+}
+.acc-grad {
+  background-image: linear-gradient(135deg, var(--acc-bright), var(--acc));
+}
+
+/* small coloured pill — category tags, trust badges, row kickers */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--acc-wash, var(--color-paper-2));
+  color: var(--acc, var(--color-ink-2));
+  white-space: nowrap;
+}
+.chip-solid {
+  background: var(--acc, var(--color-ink));
+  color: #fff;
+}
+/* On a colour field: frosted, not tinted. A Tailwind bg-* utility cannot do
+   this job — it has the same specificity as .chip and loses on source order,
+   which silently rendered white text on a pale wash. */
+.chip-glass {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+/* The landing page's tagline pill — the same shape as .chip at the size the
+   design sets it: a line of real copy under a section heading, not a corner
+   label. Anything using this is centred under a heading; a chip that small
+   under 70px type reads as a rendering accident. */
+.chip-lg {
+  font-size: clamp(13px, 1.4vw, 15px);
+  padding: 9px 20px;
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: center;
+}
+/* pale sky, for a pill on white — the "New tech." pill on Just launched.
+   Brand blue at this size is a button, and the reader tries to press it. */
+.chip-sky {
+  background: #a4d1f4;
+  color: var(--color-ink);
+}
+.chip-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* ---- scroll reveal ----
+   The page's one piece of motion, and the reason the landing page can afford
+   to be as plain as it now is: a band rises and fades in as it enters the
+   viewport, so the scroll itself supplies the interest that gradients, blobs
+   and eight accent colours used to.
+
+   Note that .reveal is not a starting state anyone renders into: <Reveal> adds
+   the class only once its observer has proved it delivers callbacks, and then
+   adds [data-shown] to release it. Read that component's header before changing
+   anything here — the split exists so a page whose observer never fires ends up
+   plain rather than blank.
+
+   `--reveal-delay` staggers siblings; <Reveal index> sets it.
+
+   Reduced motion is handled here rather than only in the blanket rule at the
+   bottom of this file — that rule kills the transition, which alone would leave
+   the element stuck at opacity 0 forever. So the hidden state is dropped
+   outright: everything is simply visible, immediately. */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s var(--ease-emark),
+    transform 0.7s var(--ease-emark);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- page transitions ----
+   The site no longer cuts between pages. Every navigation is a real browser
+   view transition (React's <ViewTransition>, wired up in <PageTransition> and
+   switched on by `experimental.viewTransition` in next.config.ts), and this
+   block is the whole of its choreography.
+
+   Three things happen, in this order of importance:
+
+     1. Shared elements morph. A product photograph carries the name
+        `product-<slug>` on the card and again on the product page, so the
+        browser flies the same image from the grid cell into the hero slot
+        instead of destroying one and building another. That is the transition
+        a shop actually needs: it answers "did I open the right thing?" before
+        the page has finished arriving.
+
+     2. Everything else slides, in the direction you travelled. Links deeper
+        into the site tag themselves `nav-forward`, links back out `nav-back`
+        (see <PageTransition>), and the content leaves one way and arrives the
+        other. Untyped navigations — the browser back button, a fresh load —
+        get a plain crossfade, deliberately: guessing a direction and guessing
+        it wrong is worse than not guessing.
+
+     3. The chrome holds still. The header and the footer are named, and their
+        animation is switched off entirely, so the reader keeps a fixed frame
+        while the page moves inside it. A sliding header reads as the whole
+        window lurching.
+
+   Timings follow the asymmetry that motion design has settled on: the old view
+   leaves fast (160ms) so it stops competing for attention, the new one arrives
+   slower (240ms) and waits for the exit to clear. The blur is doing real work
+   — it hides the pixel interpolation you would otherwise see across a morph. */
+::view-transition-group(*) {
+  animation-timing-function: var(--ease-emark);
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--vt-offset, 0) 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* untyped navigation — a crossfade with no opinion about direction */
+::view-transition-old(.page) {
+  animation: 160ms ease-in both vt-fade reverse;
+}
+::view-transition-new(.page) {
+  animation: 240ms ease-out 160ms both vt-fade;
+}
+
+/* deeper in: the old page leaves left, the new one comes from the right */
+::view-transition-old(.nav-forward) {
+  --vt-offset: -56px;
+  animation:
+    160ms ease-in both vt-fade reverse,
+    380ms var(--ease-emark) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --vt-offset: 56px;
+  animation:
+    240ms ease-out 160ms both vt-fade,
+    380ms var(--ease-emark) both vt-slide;
+}
+
+/* back out: the mirror image, so the two never read as the same move */
+::view-transition-old(.nav-back) {
+  --vt-offset: 56px;
+  animation:
+    160ms ease-in both vt-fade reverse,
+    380ms var(--ease-emark) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --vt-offset: -56px;
+  animation:
+    240ms ease-out 160ms both vt-fade,
+    380ms var(--ease-emark) both vt-slide;
+}
+
+/* the shared product photograph, flying between grid cell and hero */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+}
+::view-transition-image-pair(.morph) {
+  animation: 420ms var(--ease-emark) both vt-morph-blur;
+}
+@keyframes vt-morph-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+/* chrome stays put — the reader's fixed reference while content moves */
+::view-transition-group(site-header),
+::view-transition-group(site-footer) {
+  animation: none;
+}
+::view-transition-old(site-header),
+::view-transition-old(site-footer) {
+  /* both snapshots are briefly live; showing the old one flashes a duplicate */
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(site-footer) {
+  animation: none;
+}
+::view-transition-group(site-header) {
+  z-index: 100;
+}
+
+/* Positional movement is the usual trigger for motion sensitivity, so the
+   slides go first. The crossfade is kept — an opacity change carries the "the
+   page changed" message without simulating travel. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.nav-forward),
+  ::view-transition-new(.nav-forward),
+  ::view-transition-old(.nav-back),
+  ::view-transition-new(.nav-back) {
+    animation: 120ms linear both vt-fade;
+  }
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    animation-direction: reverse;
+  }
+  ::view-transition-group(.morph) {
+    animation-duration: 0s;
+  }
+}
+
+/* ---- band scrim ----
+   The legibility layer over a full-bleed photographic band: enterprise, E-MARK
+   Business, the Hub, and the hero's story slides all set copy directly on a
+   photograph and all need the same treatment.
+
+   It is two gradients, and the breakpoint between them is the whole point. On a
+   wide screen the copy sits in the left third and the photograph earns its keep
+   on the right, so the scrim runs horizontally — heavy at the left edge,
+   clearing by two-thirds. On a phone there is no left third: the copy spans the
+   full width, and that same horizontal gradient leaves the end of every line
+   sitting on bare photograph. Vertical there instead, heavy at the bottom where
+   the copy stacks.
+
+   Getting this wrong is not subtle and it is not visible on a laptop, which is
+   exactly why it kept shipping. Anything full-bleed with type on it takes this
+   class rather than its own inline gradient.
+
+   Hue comes from `--scrim`, so a band can tint its own darkness — the Hub's
+   room is warm and reads better under a brown-black than a blue-black. */
+.band-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to top,
+    rgb(var(--scrim, 8 10 14) / 0.95) 0%,
+    rgb(var(--scrim, 8 10 14) / 0.86) 42%,
+    rgb(var(--scrim, 8 10 14) / 0.55) 100%
+  );
+}
+
+@media (min-width: 861px) {
+  .band-scrim {
+    background-image: linear-gradient(
+      98deg,
+      rgb(var(--scrim, 8 10 14) / 0.95) 0%,
+      rgb(var(--scrim, 8 10 14) / 0.86) 36%,
+      rgb(var(--scrim, 8 10 14) / 0.5) 66%,
+      rgb(var(--scrim, 8 10 14) / 0.28) 100%
+    );
+  }
+}
+
+/* soft colour wash behind a section — the "creative" background layer */
+.mesh {
+  background-color: var(--color-paper-2);
+  background-image:
+    radial-gradient(60% 55% at 12% 8%, color-mix(in srgb, var(--acc-bright, var(--color-brand)) 26%, transparent), transparent 70%),
+    radial-gradient(55% 50% at 88% 4%, color-mix(in srgb, var(--color-grape-bright) 20%, transparent), transparent 68%),
+    radial-gradient(70% 60% at 50% 100%, color-mix(in srgb, var(--color-cyan-bright) 16%, transparent), transparent 72%);
+}
+
+/* blurred colour blob for decorative corners */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* sweeping highlight on hover — used on the big editorial tiles */
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.22) 50%, transparent 62%);
+  transform: translateX(-100%);
+  transition: transform 0.85s var(--ease-emark);
+  pointer-events: none;
+}
+.shine:hover::after {
+  transform: translateX(100%);
+}
+
+/* uppercase micro-label */
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* pill buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 13px 24px;
+  border-radius: 999px;
+  transition:
+    transform 0.18s var(--ease-emark),
+    box-shadow 0.25s,
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+/* primary = E-MARK blue */
+.btn-brand {
+  background: var(--color-brand);
+  color: #fff;
+}
+.btn-brand:hover:not(:disabled) {
+  background: var(--color-brand-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-brand);
+}
+.btn-dark {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-dark:hover:not(:disabled) {
+  box-shadow: var(--shadow-pop);
+  transform: translateY(-2px);
+}
+.btn-ghost {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+}
+/* takes whatever accent its container sets */
+.btn-acc {
+  background: var(--acc, var(--color-brand));
+  color: #fff;
+}
+.btn-acc:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px -16px var(--acc, var(--color-brand));
+}
+.btn-outline-brand {
+  background: transparent;
+  border: 1.5px solid var(--color-brand);
+  color: var(--color-brand);
+}
+.btn-outline-brand:hover:not(:disabled) {
+  background: var(--color-brand);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* form fields */
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14.5px;
+  font-family: inherit;
+  outline: none;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.field:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-wash);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* nav underline hover */
+.nav-link {
+  position: relative;
+  padding: 6px 0;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--color-brand);
+  transition: width 0.28s var(--ease-emark);
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* brand marquee */
+@keyframes scrollx {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  gap: 56px;
+  width: max-content;
+  animation: scrollx 26s linear infinite;
+  align-items: center;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 50, 190, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 50, 190, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 50, 190, 0);
+  }
+}
+.spark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  animation: pulse-ring 2.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
